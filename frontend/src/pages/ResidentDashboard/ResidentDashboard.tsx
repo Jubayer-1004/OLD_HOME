@@ -145,21 +145,44 @@ export default function ResidentDashboard() {
               <h1>{activePage}</h1>
             </div>
           </div>
-          
-<div className="resident-topbar-actions">
-  {['Dashboard', 'Meals', 'Reminders'].includes(activePage) && (
-    <label className="resident-search">
-      <Search size={19} />
-      <input
-        type="search"
-        placeholder={`Search ${activePage.toLowerCase()}...`}
-        value={query}
-        onChange={event => setQuery(event.target.value)}
-        aria-label={`Search ${activePage}`}
-      />
-    </label>
-  )}
+          <div className="resident-topbar-actions">
+            {['Dashboard', 'Meals', 'Reminders'].includes(activePage) && (
+              <label className="resident-search">
+                <Search size={19} />
+                <input
+                  type="search"
+                  placeholder={`Search ${activePage.toLowerCase()}...`}
+                  value={query}
+                  onChange={event => setQuery(event.target.value)}
+                  aria-label={`Search ${activePage}`}
+                />
+              </label>
+            )}
 
+            <div className="resident-notification-wrap">
+              <button
+                type="button"
+                className="resident-notification"
+                aria-label="Notifications"
+                aria-expanded={notificationsOpen}
+                onClick={() => setNotificationsOpen(open => !open)}
+              >
+                <Bell size={20} />
+              </button>
+              {notificationsOpen && (
+                <div className="resident-notification-panel" role="status">
+                  <strong>Today’s reminders</strong>
+                  <span>Your medicine and appointment reminders are on the Dashboard.</span>
+                  <button type="button" onClick={() => selectPage('Reminders')}>View Reminders</button>
+                </div>
+              )}
+            </div>
+
+            <div className="resident-date">
+              <span>Today</span>
+              <strong>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
+            </div>
+          </div>
             <div className="resident-notification-wrap">
               <button
                 type="button"
