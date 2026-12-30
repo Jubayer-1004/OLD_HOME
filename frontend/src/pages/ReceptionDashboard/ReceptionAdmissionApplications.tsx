@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CheckCircle2, Download, Eye, FileText, Plus } from 'lucide-react'
 
@@ -11,6 +11,7 @@ import {
   type AdmissionStatus
 } from '../AdminDashboard/admissionData'
 import { readRooms } from '../AdminDashboard/roomData'
+import { receptionApi } from './receptionApi'
 import { exportCsv } from './exportCsv'
 import './ReceptionAdmissionApplications.css'
 
@@ -67,6 +68,16 @@ export default function ReceptionAdmissionApplications({ query }: Props) {
   const [error, setError] = useState('')
   const rooms = readRooms()
 
+  useEffect(() => {
+    receptionApi.getAdmissions()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setAdmissions(data as Admission[])
+        }
+      })
+      .catch(() => {})
+  }, [])
+
   const filtered = useMemo(() => admissions.filter(application => {
     const text = `${application.applicationId} ${application.fullName} ${application.phone} ${application.guardianName} ${application.guardianPhone} ${application.address} ${application.status}`.toLowerCase()
     return text.includes(query.trim().toLowerCase()) &&
@@ -120,6 +131,16 @@ export default function ReceptionAdmissionApplications({ query }: Props) {
       allocatedRoom: form.allocatedRoom.trim(),
       notes: form.notes.trim()
     }
+    receptionApi.createAdmission({
+      ...form,
+      fullName: form.fullName.trim(),
+      phone: form.phone.trim(),
+      address: form.address.trim(),
+      guardianName: form.guardianName.trim(),
+      guardianPhone: form.guardianPhone.trim(),
+      allocatedRoom: form.allocatedRoom.trim(),
+      notes: form.notes.trim()
+    }).catch(() => {})
     if (persist([record, ...admissions], 'Admission application added.')) {
       setShowForm(false)
       setForm({ ...emptyForm })
