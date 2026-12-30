@@ -13,6 +13,14 @@ build/
 .env
 .env.*
 !.env.example
+*.secret
+secrets.*
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
 
 # Python
 __pycache__/
@@ -20,6 +28,11 @@ __pycache__/
 .venv/
 venv/
 env/
+
+# Local database files and populated dumps
+*.db
+*.sqlite*
+database/old_home_db.sql
 
 # Logs
 *.log
