@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from database import Base, engine
-from routers import reception
+from routers import reception, resident
+import resident_models
 
 # Create all tables in MySQL automatically
 Base.metadata.create_all(bind=engine)
@@ -20,6 +21,7 @@ app.add_middleware(
 
 # Register feature routers
 app.include_router(reception.router)
+app.include_router(resident.router)
 
 
 @app.get("/")
