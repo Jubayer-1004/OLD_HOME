@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -32,6 +33,7 @@ const menuItems = [
 
 export default function ResidentDashboard() {
   const navigate = useNavigate()
+
   const [activePage, setActivePage] = useState('Dashboard')
   const [mobileMenu, setMobileMenu] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -50,32 +52,53 @@ export default function ResidentDashboard() {
       setMobileMenu(open => !open)
       return
     }
+
     setSidebarCollapsed(collapsed => !collapsed)
   }
 
   const signOut = () => {
-    if (window.confirm('Are you sure you want to sign out?')) navigate('/login')
+    if (window.confirm('Are you sure you want to sign out?')) {
+      navigate('/login')
+    }
   }
 
   const renderPage = () => {
     switch (activePage) {
       case 'Dashboard':
-        return <DashboardHome query={query} onNavigate={selectPage} />
+        return (
+          <DashboardHome
+            query={query}
+            onNavigate={selectPage}
+          />
+        )
+
       case 'Meals':
         return <MealsPage query={query} />
+
       case 'Reminders':
         return <RemindersPage query={query} />
+
       case 'Emergency Help':
         return <EmergencyHelpPage />
+
       case 'Profile':
         return <ProfilePage />
+
       default:
-        return <DashboardHome query={query} onNavigate={selectPage} />
+        return (
+          <DashboardHome
+            query={query}
+            onNavigate={selectPage}
+          />
+        )
     }
   }
 
   return (
     <div className="resident-shell">
+
+      {/* MOBILE OVERLAY */}
+
       {mobileMenu && (
         <button
           type="button"
@@ -85,30 +108,66 @@ export default function ResidentDashboard() {
         />
       )}
 
-      <aside className={`resident-sidebar ${sidebarCollapsed ? 'resident-sidebar-collapsed' : ''} ${mobileMenu ? 'resident-sidebar-open' : ''}`}>
+      {/* SIDEBAR */}
+
+      <aside
+        className={`resident-sidebar ${
+          sidebarCollapsed ? 'resident-sidebar-collapsed' : ''
+        } ${
+          mobileMenu ? 'resident-sidebar-open' : ''
+        }`}
+      >
+
+        {/* BRAND */}
+
         <div className="resident-brand">
-          <div className="resident-brand-icon"><HeartPulse size={25} /></div>
+
+          <div className="resident-brand-icon">
+            <HeartPulse size={25} />
+          </div>
+
           <div className="resident-brand-copy">
             <strong>OLD HOME</strong>
             <span>CARE MANAGEMENT</span>
           </div>
-          <button type="button" className="resident-mobile-close" aria-label="Close menu" onClick={() => setMobileMenu(false)}>
+
+          <button
+            type="button"
+            className="resident-mobile-close"
+            aria-label="Close menu"
+            onClick={() => setMobileMenu(false)}
+          >
             <X size={20} />
           </button>
+
         </div>
 
-        <span className="resident-section-label">MAIN MENU</span>
-        <nav className="resident-menu" aria-label="Resident dashboard">
+        {/* MAIN MENU */}
+
+        <span className="resident-section-label">
+          MAIN MENU
+        </span>
+
+        <nav
+          className="resident-menu"
+          aria-label="Resident dashboard"
+        >
+
           {menuItems.map(item => {
             const Icon = item.icon
+
             return (
               <button
                 type="button"
                 key={item.name}
-                className={`resident-menu-item ${activePage === item.name ? 'resident-active' : ''}`}
+                className={`resident-menu-item ${
+                  activePage === item.name ? 'resident-active' : ''
+                }`}
                 aria-label={item.name}
                 title={item.name}
-                aria-current={activePage === item.name ? 'page' : undefined}
+                aria-current={
+                  activePage === item.name ? 'page' : undefined
+                }
                 onClick={() => selectPage(item.name)}
               >
                 <Icon size={20} />
@@ -116,39 +175,105 @@ export default function ResidentDashboard() {
               </button>
             )
           })}
+
         </nav>
 
+        {/* SIDEBAR BOTTOM */}
+
         <div className="resident-sidebar-bottom">
+
           <div className="resident-help">
             <HeartPulse size={21} />
             <strong>Care with dignity</strong>
             <span>We are here to help you.</span>
           </div>
-          <button type="button" className="resident-menu-item resident-logout" aria-label="Sign out" title="Sign out" onClick={signOut}>
-            <LogOut size={19} /><span>Sign Out</span>
+
+          <button
+            type="button"
+            className="resident-menu-item resident-logout"
+            aria-label="Sign out"
+            title="Sign out"
+            onClick={signOut}
+          >
+            <LogOut size={19} />
+            <span>Sign Out</span>
           </button>
+
           <div className="resident-user">
-            <div className="resident-user-avatar">{residentDemoProfile.name.charAt(0)}</div>
-            <div><strong>{residentDemoProfile.name}</strong><span>Resident · Room {residentDemoProfile.room}</span></div>
+
+            <div className="resident-user-avatar">
+              {residentDemoProfile.name.charAt(0)}
+            </div>
+
+            <div>
+              <strong>{residentDemoProfile.name}</strong>
+              <span>
+                Resident · Room {residentDemoProfile.room}
+              </span>
+            </div>
+
           </div>
+
         </div>
+
       </aside>
 
-      <main className={`resident-main ${sidebarCollapsed ? 'resident-main-collapsed' : ''}`}>
+      {/* MAIN CONTENT */}
+
+      <main
+        className={`resident-main ${
+          sidebarCollapsed ? 'resident-main-collapsed' : ''
+        }`}
+      >
+
+        {/* TOPBAR */}
+
         <header className="resident-topbar">
+
           <div className="resident-topbar-left">
-            <button type="button" className="resident-mobile-menu" aria-label="Toggle sidebar" title={window.innerWidth <= 900 ? 'Open navigation' : sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={window.innerWidth <= 900 ? mobileMenu : !sidebarCollapsed} onClick={toggleSidebar}>
+
+            <button
+              type="button"
+              className="resident-mobile-menu"
+              aria-label="Toggle sidebar"
+              title={
+                window.innerWidth <= 900
+                  ? 'Open navigation'
+                  : sidebarCollapsed
+                    ? 'Expand sidebar'
+                    : 'Collapse sidebar'
+              }
+              aria-expanded={
+                window.innerWidth <= 900
+                  ? mobileMenu
+                  : !sidebarCollapsed
+              }
+              onClick={toggleSidebar}
+            >
               <Menu size={21} />
             </button>
+
             <div>
-              <span className="resident-breadcrumb">OLD HOME / RESIDENT PORTAL</span>
+              <span className="resident-breadcrumb">
+                OLD HOME / RESIDENT PORTAL
+              </span>
+
               <h1>{activePage}</h1>
             </div>
+
           </div>
+
+          {/* TOPBAR ACTIONS */}
+
           <div className="resident-topbar-actions">
+
+            {/* SEARCH */}
+
             {['Dashboard', 'Meals', 'Reminders'].includes(activePage) && (
               <label className="resident-search">
+
                 <Search size={19} />
+
                 <input
                   type="search"
                   placeholder={`Search ${activePage.toLowerCase()}...`}
@@ -156,61 +281,82 @@ export default function ResidentDashboard() {
                   onChange={event => setQuery(event.target.value)}
                   aria-label={`Search ${activePage}`}
                 />
+
               </label>
             )}
 
+            {/* NOTIFICATIONS */}
+
             <div className="resident-notification-wrap">
+
               <button
                 type="button"
                 className="resident-notification"
                 aria-label="Notifications"
                 aria-expanded={notificationsOpen}
-                onClick={() => setNotificationsOpen(open => !open)}
+                onClick={() =>
+                  setNotificationsOpen(open => !open)
+                }
               >
                 <Bell size={20} />
               </button>
+
               {notificationsOpen && (
-                <div className="resident-notification-panel" role="status">
+                <div
+                  className="resident-notification-panel"
+                  role="status"
+                >
                   <strong>Today’s reminders</strong>
-                  <span>Your medicine and appointment reminders are on the Dashboard.</span>
-                  <button type="button" onClick={() => selectPage('Reminders')}>View Reminders</button>
+
+                  <span>
+                    Your medicine and appointment reminders
+                    are on the Dashboard.
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => selectPage('Reminders')}
+                  >
+                    View Reminders
+                  </button>
+
                 </div>
               )}
+
             </div>
+
+            {/* DATE */}
 
             <div className="resident-date">
               <span>Today</span>
-              <strong>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
+
+              <strong>
+                {new Date().toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric'
+                })}
+              </strong>
             </div>
+
           </div>
-            <div className="resident-notification-wrap">
-              <button
-                type="button"
-                className="resident-notification"
-                aria-label="Notifications"
-                aria-expanded={notificationsOpen}
-                onClick={() => setNotificationsOpen(open => !open)}
-              >
-                <Bell size={20} />
-              </button>
-              {notificationsOpen && (
-                <div className="resident-notification-panel" role="status">
-                  <strong>Today’s reminders</strong>
-                  <span>Your medicine and appointment reminders are on the Dashboard.</span>
-                  <button type="button" onClick={() => selectPage('Reminders')}>View Reminders</button>
-                </div>
-              )}
-            </div>
-            <div className="resident-date">
-              <span>Today</span>
-              <strong>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
-            </div>
-          </div>
+
         </header>
 
-        <section className="resident-content">{renderPage()}</section>
-        <footer className="resident-footer">© 2026 OLD HOME · Care with dignity, every day.</footer>
+        {/* PAGE CONTENT */}
+
+        <section className="resident-content">
+          {renderPage()}
+        </section>
+
+        {/* FOOTER */}
+
+        <footer className="resident-footer">
+          © 2026 OLD HOME · Care with dignity, every day.
+        </footer>
+
       </main>
+
     </div>
   )
 }
