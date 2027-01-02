@@ -16,7 +16,7 @@ from database import Base
 class ResidentModel(Base):
     __tablename__ = "residents"
 
-    resident_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    resident_id = Column("id", Integer, primary_key=True, index=True, autoincrement=True)
     full_name = Column(String(150), nullable=False)
     date_of_birth = Column(Date, nullable=True)
     gender = Column(String(20), nullable=True)
@@ -35,7 +35,7 @@ class ResidentContactModel(Base):
     contact_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     resident_id = Column(
         Integer,
-        ForeignKey("residents.resident_id", ondelete="CASCADE"),
+        ForeignKey("residents.id", ondelete="CASCADE"),
         nullable=False
     )
     contact_name = Column(String(150), nullable=False)
@@ -51,7 +51,7 @@ class ResidentMealModel(Base):
     meal_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     resident_id = Column(
         Integer,
-        ForeignKey("residents.resident_id", ondelete="CASCADE"),
+        ForeignKey("residents.id", ondelete="CASCADE"),
         nullable=False
     )
     meal_date = Column(Date, nullable=False)
@@ -68,7 +68,7 @@ class ResidentReminderModel(Base):
     reminder_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     resident_id = Column(
         Integer,
-        ForeignKey("residents.resident_id", ondelete="CASCADE"),
+        ForeignKey("residents.id", ondelete="CASCADE"),
         nullable=False
     )
     reminder_type = Column(String(50), nullable=False)
@@ -85,7 +85,7 @@ class ResidentEmergencyRequestModel(Base):
     request_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     resident_id = Column(
         Integer,
-        ForeignKey("residents.resident_id", ondelete="CASCADE"),
+        ForeignKey("residents.id", ondelete="CASCADE"),
         nullable=False
     )
     emergency_type = Column(String(100), nullable=False)

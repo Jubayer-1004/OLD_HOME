@@ -205,7 +205,7 @@ export default function ResidentDashboard() {
               <span>Today</span>
               <strong>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
             </div>
-          </div>
+         
         </header>
 
         <section className="resident-content">{renderPage()}</section>

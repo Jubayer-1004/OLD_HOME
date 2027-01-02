@@ -131,6 +131,7 @@ def update_visit(visit_id: int, payload: VisitorUpdate, db: Session = Depends(ge
     if payload.status is not None:
         visit.status = payload.status
     db.commit()
+    
     db.refresh(visit)
     return visit
 

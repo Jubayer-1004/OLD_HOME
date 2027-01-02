@@ -34,7 +34,7 @@ class ResidentOut(ResidentCreate):
     created_at: Optional[datetime] = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 # EMERGENCY CONTACT SCHEMAS
@@ -52,7 +52,7 @@ class ResidentContactOut(ResidentContactCreate):
     contact_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 # MEAL SCHEMAS
@@ -71,7 +71,7 @@ class ResidentMealOut(ResidentMealCreate):
     created_at: Optional[datetime] = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 # REMINDER SCHEMAS
@@ -90,7 +90,7 @@ class ResidentReminderOut(ResidentReminderCreate):
     created_at: Optional[datetime] = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 # EMERGENCY REQUEST SCHEMAS
@@ -107,4 +107,4 @@ class ResidentEmergencyRequestOut(ResidentEmergencyRequestCreate):
     requested_at: Optional[datetime] = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True
